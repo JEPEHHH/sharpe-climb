@@ -88,9 +88,11 @@ function computeMomentumBook(closes) {
   const sc = new Array(M).fill(0);
   const d168 = demeanedLogRet(closes, 168);
   const d336 = demeanedLogRet(closes, 336);
+  const d72 = demeanedLogRet(closes, MOM_SHORT_WIN);
   for (let i = 0; i < M; i++) {
     if (d168 !== null && d168[i] !== null) sc[i] += d168[i];
     if (d336 !== null && d336[i] !== null) sc[i] += 2 * d336[i];
+    if (d72 !== null && d72[i] !== null) sc[i] += MOM_SHORT_W * d72[i];
   }
   let gross = 0;
   for (let i = 0; i < M; i++) gross += Math.abs(sc[i]);
