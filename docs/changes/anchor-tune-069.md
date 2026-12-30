@@ -1,0 +1,13 @@
+# anchor-tune-069
+
+Tune anchor and momentum parameters:
+
+- ANCHOR_W 0.35→0.67
+- QP_CAP 1.0→1.45
+- ANCHOR_GAMMA 12.2→14.0
+- PRIM_MOM 0.06→0.12
+- ANC_LAMBDA 2.0→2.2
+- CHAL_GAMMA 3.5→4.0
+- AVERSION 38→40
+- REFERENCE 55→58
+- MOM_SHORT_W 0.25→0.15

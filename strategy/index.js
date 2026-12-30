@@ -15,14 +15,16 @@ const GRID = 1000000;
 const HOUR_MS = 3600000;
 const MOM_REB_MS = 168 * HOUR_MS;
 const QP_MS = 24 * HOUR_MS;
-const ANCHOR_W = 0.35;
+const MOM_SHORT_WIN = 72;
+const MOM_SHORT_W = 0.15;
+const ANCHOR_W = 0.67;
 const ANCHOR_MOM = 0.2;
-const PRIM_MOM = 0.06;
+const PRIM_MOM = 0.12;
 const MOM_DAMP = 0.55;
-const QP_CAP = 1.0;
-const ANCHOR_GAMMA = 12.2;
+const QP_CAP = 1.45;
+const ANCHOR_GAMMA = 14.0;
 const PRIM_GAMMA = 11.6;
-const COST_MULT = 0.11;
+const COST_MULT = 0.10;
 const INIT_COST_MULT = 0.018;
 const INIT_L2 = 2.4;
 const DAILY_L2 = 1.8;
@@ -86,9 +88,11 @@ function computeMomentumBook(closes) {
   const sc = new Array(M).fill(0);
   const d168 = demeanedLogRet(closes, 168);
   const d336 = demeanedLogRet(closes, 336);
+  const d72 = demeanedLogRet(closes, MOM_SHORT_WIN);
   for (let i = 0; i < M; i++) {
     if (d168 !== null && d168[i] !== null) sc[i] += d168[i];
     if (d336 !== null && d336[i] !== null) sc[i] += 2 * d336[i];
+    if (d72 !== null && d72[i] !== null) sc[i] += MOM_SHORT_W * d72[i];
   }
   let gross = 0;
   for (let i = 0; i < M; i++) gross += Math.abs(sc[i]);
