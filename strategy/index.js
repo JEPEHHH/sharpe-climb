@@ -14,11 +14,11 @@ import { FEE_BPS, REFERENCE_TRADE_USDC, SLIPPAGE_BPS, SYMBOLS } from './universe
 const M = SYMBOLS.length;
 const GRID = 1000000;
 const HOUR_MS = 3600000;
-const MOM_REB_MS = 168 * HOUR_MS;
+const MOM_REB_MS = 84 * HOUR_MS;
 const QP_MS = 24 * HOUR_MS;
 const ANCHOR_W = 0.35;
-const ANCHOR_MOM = 0.2;
-const PRIM_MOM = 0.06;
+const ANCHOR_MOM = 0.35;
+const PRIM_MOM = 0.07;
 const MOM_DAMP = 0.55;
 const QP_CAP = 1.0;
 const ANCHOR_GAMMA = 12.2;
